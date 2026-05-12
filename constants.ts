@@ -131,25 +131,26 @@ const parseStatusAndDate = (title: string): { cleanTitle: string, status: DemoSt
 
 // Mapped from user CSV: Title, Link, Description, Use Case, Profile
 const rawChatbotData = [
-  { t: "Gemini Agent: Infosheet", l: "https://drive.google.com/file/d/1Vrfl7dFMj6k0VQUkSAMqrXSBG8C_19hj/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "agent", p: "", type: DemoType.INFOSHEET },
-  { t: "Gemini Agent: Video", l: "https://drive.google.com/file/d/1Q3H1fWzvQkj2ZGsC2LkHAzZY_oTBd60p/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "agent", p: "Everyday user", type: DemoType.VIDEO },
-  { t: "Gemini Gems: Infosheet", l: "https://drive.google.com/file/d/1HgUO0ywQgTKGEv40ONPrNKiF12WGsi_h/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "gems", p: "Everyday user", type: DemoType.INFOSHEET },
-  { t: "Gemini Gems: Video", l: "https://drive.google.com/file/d/1s--Kiuqe9ErNNSwDth9JbIZxZmtS-H2j/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "gems", p: "Everyday user", type: DemoType.VIDEO },
-  { t: "Nano Banana & Veo: Infosheet", l: "https://drive.google.com/file/d/17T41i7XDPxgmkGX8BV-ubtd28Pz5EMMt/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "nano banana, veo", p: "Everyday user", type: DemoType.INFOSHEET },
-  { t: "Nano Banana & Veo: Video", l: "https://drive.google.com/file/d/14uiuROn1Xsyz36CySa48e2_1dkK1sudW/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "nano banana, veo", p: "Everyday user", type: DemoType.VIDEO },
-  { t: "Deep Research: Infosheet", l: "https://drive.google.com/file/d/14dOvx8J5hrrihvDZHUiML_1hbKJvJ2jm/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "deep research", p: "Everyday user", type: DemoType.INFOSHEET },
-  { t: "Canvas: Infosheet", l: "https://drive.google.com/file/d/18kMYciYx1bypGyHua24VtcKWSNGzHGS_/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "canvas", p: "Everyday user", type: DemoType.INFOSHEET },
-  { t: "Deep Research & Canvas: Video", l: "https://drive.google.com/file/d/1BeVq48oxNmSSMV0UXlqYlBugrKRRc1-K/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "deep research, canvas", p: "Everyday user", type: DemoType.VIDEO },
-  { t: "NotebookLM Audio & Video Overview: Video", l: "https://drive.google.com/file/d/19L5PWHON_pl5W7Fspvv3F2F95jiDHfmD/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "notebooklm", p: "", type: DemoType.VIDEO },
-  { t: "NotebookLM Audio & Video Overview: Infosheet", l: "https://drive.google.com/file/d/1jU-ssm4VbZTDSqTo8y3YBwp4flxM-9Jt/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "notebooklm", p: "", type: DemoType.INFOSHEET },
-  { t: "Gemini on ChromeOS: Infosheet", l: "https://drive.google.com/file/d/1qRIu0Md0LKw87Z_eZIw7oPprBbP3lPB7/view?usp=sharing", d: "Overview of Gemini features and integration on ChromeOS.", tags: "gemini basics", p: "General", type: DemoType.INFOSHEET },
-  { t: "Gemini Sidebar in Chrome", l: "https://drive.google.com/file/d/1kH2RETW6jvtuFcdpcHUG5uaCATeQ5n-h/view?usp=sharing", d: "Demo showing the Gemini sidebar experience in the Chrome browser.", tags: "gemini tools, sidebar", p: "General", type: DemoType.VIDEO },
-  { t: "The Value of ChromeOS", l: "https://drive.google.com/file/d/1l4U5fijAeRYGzms1h_ywAtjmBmx4Gg_u/view?usp=sharing", d: "A video overview highlighting the core value proposition and benefits of ChromeOS.", tags: "basics, chromebook basics", p: "General", type: DemoType.VIDEO },
-  { t: "What's New with NotebookLM eModule (Spring '26)", l: "https://drive.google.com/file/d/1fjyvN1kZMD-wXbZ80Tbn__sMp6eluGWa/view?usp=drive_link", d: "Interactive eLearning module covering the latest updates to NotebookLM.", tags: "notebooklm, training", p: "Internal", type: DemoType.INTERACTIVE },
-  { t: "Basics of Chromebook eLearning", l: "https://drive.google.com/file/d/1vqxuEP86YfPGeYdyyCt9OmtfSfqvICeg/view?usp=sharing", d: "15 minute foundational eLearning for baseline Chromebook knowledge. Partners without an eLearning platform can view the module through the Articulate web player link here: https://share.articulate.com/s7w053UVQ07i08mKhOGHn", tags: "basics, chromebook basics, elearning", p: "General", type: DemoType.INTERACTIVE },
-  { t: "Google Brand Familiarity", l: "https://drive.google.com/file/d/1jrd8I0U0ZcjKSC37wHUCEMqYdv2UcOPn/view?usp=sharing", d: "A guide to understanding Google's brand ecosystem and workspace familiarity.", tags: "workspace, brand, marketing", p: "General", type: DemoType.INFOSHEET },
-  { t: "Better Together with Gemini", l: "https://drive.google.com/file/d/1gtjxJ-dFpJv0nZxqSob-G_mKsT5NE0dh/view?usp=sharing", d: "Explore hardware interoperability and how devices work better together with Gemini.", tags: "hardware, interoperability, gemini", p: "General", type: DemoType.VIDEO },
-  { t: "Gemini Prompting Guide: Demos", l: "https://docs.google.com/presentation/d/1PdXqbPeZ-yYs6qm0_MdpAO7C2rq7pU3MKBw-VVxdloY/edit?usp=sharing", d: "A comprehensive slide deck covering Gemini prompting techniques and live demo scenarios.", tags: "gemini basics", p: "General", type: DemoType.DECK }
+  { t: "Gemini Agent: Infosheet", l: "https://drive.google.com/file/d/1Vrfl7dFMj6k0VQUkSAMqrXSBG8C_19hj/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "agent, agentic support, gemini", p: "", type: DemoType.INFOSHEET },
+  { t: "Gemini Agent: Video", l: "https://drive.google.com/file/d/1Q3H1fWzvQkj2ZGsC2LkHAzZY_oTBd60p/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "agent, agentic support, gemini", p: "Everyday user", type: DemoType.VIDEO },
+  { t: "Gemini Gems: Infosheet", l: "https://drive.google.com/file/d/1HgUO0ywQgTKGEv40ONPrNKiF12WGsi_h/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "gems, custom gem, creation, gemini", p: "Everyday user", type: DemoType.INFOSHEET },
+  { t: "Gemini Gems: Video", l: "https://drive.google.com/file/d/1s--Kiuqe9ErNNSwDth9JbIZxZmtS-H2j/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "gems, custom gem, creation, gemini", p: "Everyday user", type: DemoType.VIDEO },
+  { t: "Nano Banana & Veo: Infosheet", l: "https://drive.google.com/file/d/17T41i7XDPxgmkGX8BV-ubtd28Pz5EMMt/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "nano banana, veo, gen AI, generative, image, video, design, creativity", p: "Everyday user", type: DemoType.INFOSHEET },
+  { t: "Nano Banana & Veo: Video", l: "https://drive.google.com/file/d/14uiuROn1Xsyz36CySa48e2_1dkK1sudW/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "nano banana, veo, gen AI, generative, image, video, design, creativity", p: "Everyday user", type: DemoType.VIDEO },
+  { t: "Deep Research: Infosheet", l: "https://drive.google.com/file/d/14dOvx8J5hrrihvDZHUiML_1hbKJvJ2jm/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "deep research, learning, gemini", p: "Everyday user", type: DemoType.INFOSHEET },
+  { t: "Canvas: Infosheet", l: "https://drive.google.com/file/d/18kMYciYx1bypGyHua24VtcKWSNGzHGS_/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "gemini, canvas, design, visual", p: "Everyday user", type: DemoType.INFOSHEET },
+  { t: "Deep Research & Canvas: Video", l: "https://drive.google.com/file/d/1BeVq48oxNmSSMV0UXlqYlBugrKRRc1-K/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "gemini, canvas, design, visual, deep research, learning", p: "Everyday user", type: DemoType.VIDEO },
+  { t: "NotebookLM Audio & Video Overview: Video", l: "https://drive.google.com/file/d/19L5PWHON_pl5W7Fspvv3F2F95jiDHfmD/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "notebooklm, learning, productivity, video, audio, overview", p: "", type: DemoType.VIDEO },
+  { t: "NotebookLM Audio & Video Overview: Infosheet", l: "https://drive.google.com/file/d/1jU-ssm4VbZTDSqTo8y3YBwp4flxM-9Jt/view?usp=drive_link", d: "Did You Know Series (2026)", tags: "notebooklm, learning, productivity, video, audio, overview", p: "", type: DemoType.INFOSHEET },
+  { t: "Gemini on ChromeOS: Infosheet", l: "https://drive.google.com/file/d/1qRIu0Md0LKw87Z_eZIw7oPprBbP3lPB7/view?usp=sharing", d: "Overview of Gemini features and integration on ChromeOS.", tags: "Gemini, foundation, introduction, demos, integration, Workspace tools", p: "General", type: DemoType.INFOSHEET },
+  { t: "Gemini Sidebar in Chrome", l: "https://drive.google.com/file/d/1kH2RETW6jvtuFcdpcHUG5uaCATeQ5n-h/view?usp=sharing", d: "Demo showing the Gemini sidebar experience in the Chrome browser.", tags: "gemini tools, sidebar, gemini in chrome, chrome browser, agent, agentic support", p: "General", type: DemoType.VIDEO },
+  { t: "The Value of ChromeOS", l: "https://drive.google.com/file/d/1l4U5fijAeRYGzms1h_ywAtjmBmx4Gg_u/view?usp=sharing", d: "A video overview highlighting the core value proposition and benefits of ChromeOS.", tags: "foundations, chromebook, chromeOS, perks, offers, value", p: "General", type: DemoType.VIDEO },
+  { t: "What's New with NotebookLM eModule (Spring '26)", l: "https://drive.google.com/file/d/1fjyvN1kZMD-wXbZ80Tbn__sMp6eluGWa/view?usp=drive_link", d: "Interactive eLearning module covering the latest updates to NotebookLM.", tags: "notebooklm, learning, productivity, video, audio, overview, infographics, mind map, slide output, sources", p: "Internal", type: DemoType.INTERACTIVE },
+  { t: "Basics of Chromebook eLearning", l: "https://drive.google.com/file/d/1vqxuEP86YfPGeYdyyCt9OmtfSfqvICeg/view?usp=sharing", d: "15 minute foundational eLearning for baseline Chromebook knowledge. Partners without an eLearning platform can view the module through the Articulate web player link here: https://share.articulate.com/s7w053UVQ07i08mKhOGHn", tags: "foundations, chromebook, chromebook plus, chromeOS, introduction", p: "General", type: DemoType.INTERACTIVE },
+  { t: "Google Brand Familiarity", l: "https://drive.google.com/file/d/1jrd8I0U0ZcjKSC37wHUCEMqYdv2UcOPn/view?usp=sharing", d: "A guide to understanding Google's brand ecosystem and workspace familiarity.", tags: "google workspace, youtube, gmail, photos, android, ecosystem, beto, better together", p: "General", type: DemoType.INFOSHEET },
+  { t: "Better Together with Gemini", l: "https://drive.google.com/file/d/1gtjxJ-dFpJv0nZxqSob-G_mKsT5NE0dh/view?usp=sharing", d: "Explore hardware interoperability and how devices work better together with Gemini.", tags: "hardware, interoperability, gemini, better together, beto, ecosystem", p: "General", type: DemoType.VIDEO },
+  { t: "Gemini Prompting Guide: Demos", l: "https://docs.google.com/presentation/d/1PdXqbPeZ-yYs6qm0_MdpAO7C2rq7pU3MKBw-VVxdloY/edit?usp=sharing", d: "A comprehensive slide deck covering Gemini prompting techniques and live demo scenarios.", tags: "Gemini, prompting, canvas, deep research, storybook, guided learning, gems, image, video, generation, nano banana, veo, gen AI", p: "General", type: DemoType.DECK }
+
 ];
 
 export const CHATBOT_DEMOS: DemoItem[] = rawChatbotData.map((item, index) => {
@@ -278,7 +279,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['Competition'],
-    tags: ['competition', 'neo', 'comparison', 'battlecard'],
+    tags: ['competition', 'compete', 'macbook', 'neo', 'apple'],
   },
   {
     id: 'off-6-cad',
@@ -291,7 +292,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['Competition'],
-    tags: ['competition', 'neo', 'comparison', 'battlecard'],
+    tags: ['competition', 'compete', 'macbook', 'neo', 'apple'],
   },
   {
     id: 'off-7',
@@ -310,14 +311,14 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     id: 'off-8',
     title: 'Chromebook Plus Portfolio Guide',
     description: 'Detailed overview of the high-performance Chromebook Plus device portfolio.',
-    url: 'https://drive.google.com/file/d/1M4FIKGyTgRm0vak6ie-16ndb5E28MKd1/view?usp=sharing',
+    url: 'https://drive.google.com/file/d/1M4FIKGyRm0vak6ie-16ndb5E28MKd1/view?usp=sharing',
     source: DemoSource.OFFICIAL,
     status: DemoStatus.LIVE,
     useCase: 'Device Portfolio',
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['Device Portfolio', 'CB Plus'],
-    tags: ['portfolio', 'plus', 'hardware'],
+    tags: ['portfolio', 'plus', 'hardware', 'advantage'],
   },
   {
     id: 'off-9',
@@ -330,7 +331,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['Perks'],
-    tags: ['perks', 'offers', 'extras', 'basics'],
+    tags: ['perks', 'google ai pro', 'US', 'basics', '5TB', 'value', 'offers', 'extras'],
   },
   {
     id: 'off-10',
@@ -343,7 +344,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['Basics of ChromeOS'],
-    tags: ['comparison', 'chart', 'plus', 'basics'],
+    tags: ['comparison', 'chart', 'plus', 'standard', 'hardware'],
   },
   {
     id: 'off-11',
@@ -356,7 +357,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['On-Device Google AI'],
-    tags: ['help me read', 'ai', 'basics'],
+    tags: ['help me read', 'google ai', 'summarize', 'simplify'],
   },
   {
     id: 'off-12',
@@ -369,7 +370,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['On-Device Google AI'],
-    tags: ['quick insert', 'ai', 'productivity', 'basics'],
+    tags: ['quick insert', 'google ai', 'key', 'hardware', 'keyboard'],
   },
   {
     id: 'off-13',
@@ -382,7 +383,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['On-Device Google AI'],
-    tags: ['live translate', 'translation', 'ai', 'basics'],
+    tags: ['live translate', 'translation', 'google ai', 'on-screen', 'language'],
   },
   {
     id: 'off-14',
@@ -395,7 +396,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['On-Device Google AI'],
-    tags: ['lens', 'search', 'ai', 'basics'],
+    tags: ['google lens', 'search', 'chrome', 'chromeOS', 'results'],
   },
   {
     id: 'off-16',
@@ -408,7 +409,7 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['On-Device Google AI'],
-    tags: ['help me write', 'ai', 'basics'],
+    tags: ['help me write', 'google ai', 'quick insert', 'prompt', 'draft'],
   },
   {
     id: 'off-15',
@@ -421,8 +422,9 @@ export const OFFICIAL_SOURCES_DATA: DemoItem[] = [
     profile: 'General',
     type: DemoType.INFOSHEET,
     toolsUsed: ['Perks'],
-    tags: ['perks', 'ai pro', 'canada', 'basics'],
+    tags: ['perks', 'google ai pro', 'canada', 'basics', '5TB', 'value', 'offers', 'extras'],
   }
+
 ];
 
 // --- Exported Update Data ---

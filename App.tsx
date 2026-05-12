@@ -365,6 +365,12 @@ const LibraryView: React.FC<LibraryViewProps> = ({ isAdmin, initialSearch = '', 
         return;
       }
 
+      // SPECIAL CASE: The Value of ChromeOS always goes to Chromebook Basics
+      if (title.includes('the value of chromeos')) {
+        groups['Basics of ChromeOS'].subGroups['Chromebook Basics'].items.push(item);
+        return;
+      }
+
       // Priority 0: Competition (Elevated priority)
       if ((title.includes('competition') || title.includes('neo') || title.includes('comparison') || hasTag('competition') || hasTag('comparison') || hasTag('neo')) && !title.includes('plus comparison chart')) {
         if (!groups['Device Portfolio'].subGroups['Competition']) groups['Device Portfolio'].subGroups['Competition'] = {items: []};
@@ -798,14 +804,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button 
-              id="btn-dev-toggle"
-              onClick={() => setIsAdmin(!isAdmin)}
-              className={`p-2 rounded-lg transition-all border ${isAdmin ? 'bg-google-yellow/10 border-google-yellow/30 text-google-yellow' : 'bg-gray-800 border-gray-700 text-gray-500 hover:text-gray-300'}`}
-              title="Toggle Developer Management Mode"
-            >
-              <Command className="w-4 h-4" />
-            </button>
           </div>
         </div>
       </nav>
