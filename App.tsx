@@ -28,6 +28,7 @@ import {
   Trash2,
   Command
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { DEMO_DATA as LOCAL_DEMO_DATA } from './constants';
 import { DemoItem, DemoSource, DemoStatus, DemoType } from './types';
 
@@ -791,6 +792,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#131314] text-[#E8EAED] font-sans flex flex-col" id="app-shell">
+      <Analytics />
       
       {/* Navigation Bar */}
       <nav className="sticky top-0 z-50 bg-[#131314]/80 backdrop-blur border-b border-gray-800" id="navbar">
